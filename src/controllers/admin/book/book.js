@@ -81,8 +81,6 @@ const borrowBook = async (req, res) => {
     const validation = await checkValidation(req, res)
     if (validation) return validation
 
-    req.body.user_id = req.user.id
-
     const findBook = await bookModel.findOne({ where: { id: req.body.book_id } })
     if (!findBook) {
       return response('admin-api', req, res, false, 404, 'bookNotFound')
@@ -158,6 +156,29 @@ const bookBorrowList = async (req, res) => {
   }
 }
 
+const returnBook = async (req, res) => {
+  try {
+    const bookBorrowed = await bookBorrowModel.findOne({
+      where: { book_id: req.body.book_id, user_id: req.user.id, return_at: null },
+      include: [{ model: bookModel, as: 'book' }]
+    })
+    if (!bookBorrowed) {
+      return response('admin-api', req, res, false, 404, 'bookBorrowedDataNotFound', {})
+    }
+
+    await bookBorrowModel.update({ return_at: new Date() }, { where: { id: bookBorrowed.id } })
+
+    // increase the stock count when a book is returned,
+    await bookModel.update({ stock_count: bookBorrowed.book.stock_count + 1 }, { where: { id: bookBorrowed.book_id } })
+
+    return response('admin-api', req, res, true, 200, 'bookReturnedSuccessfully')
+  } catch (error) {
+    console.error('Error fetching user:', error)
+
+    return response('admin-api', req, res, false, 422, 'failToReturnBook', error)
+  }
+}
+
 const checkValidation = (req, res) => {
   const errors = validationResult(req)
 
@@ -170,5 +191,6 @@ module.exports.bookController = {
   addBook,
   bookList,
   borrowBook,
+  returnBook,
   bookBorrowList
 }

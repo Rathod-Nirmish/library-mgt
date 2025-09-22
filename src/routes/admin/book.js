@@ -6,6 +6,7 @@ module.exports = function (app, router) {
   router.get('/books', userAuth(), ac.bookList)
   router.post('/borrow', userAuth(), ac.borrowBook)
   router.get('/borrow-history', userAuth(), ac.bookBorrowList)
+  router.post('/return', userAuth(), ac.returnBook)
 
   app.use('/api', router)
 }
