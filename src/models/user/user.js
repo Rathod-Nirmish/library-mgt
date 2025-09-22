@@ -44,12 +44,12 @@ module.exports = (sequelize, Sequelize) => {
     }
   )
 
-  // model.associate = models => {
-  //   model.hasMany(models.book, {
-  //     foreignKey: 'user_id',
-  //     as: 'user'
-  //   })
-  // }
+  model.associate = models => {
+    model.hasMany(models.book_borrow, {
+      foreignKey: 'user_id',
+      as: 'book_borrow'
+    })
+  }
 
   return model
 }

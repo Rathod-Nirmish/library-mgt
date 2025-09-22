@@ -2,42 +2,41 @@ const { DataTypes } = require('sequelize')
 const cuid = require('cuid')
 module.exports = (sequelize, Sequelize) => {
   const model = sequelize.define(
-    'soil_type_tree',
+    'book_borrow',
     {
       id: {
         type: DataTypes.STRING,
-        defaultValue: () => `stt_${cuid()}`, // Add prefix here
+        defaultValue: () => `bkb_${cuid()}`, // Add prefix here
         allowNull: false,
         unique: true,
         primaryKey: true
       },
-      name: {
-        type: Sequelize.STRING(100),
-        notNull: true,
-        allowNull: false
-      },
-      image: {
-        type: Sequelize.STRING(300),
-        allowNull: true
-      },
-      status: {
-        type: Sequelize.BOOLEAN,
+      taken_at: {
+        type: Sequelize.DATE,
         allowNull: false,
-        defaultValue: true
+        defaultValue: Sequelize.NOW
+      },
+      return_at: {
+        type: Sequelize.DATE,
+        allowNull: true
       }
     },
     {
       timestamps: true,
       createdAt: 'created_at',
       updatedAt: 'updated_at',
-      tableName: 'soil_type_tree'
+      tableName: 'book_borrow'
     }
   )
 
   model.associate = models => {
-    model.belongsTo(models.soil_type, {
-      foreignKey: 'soil_type_id',
-      as: 'soil_type'
+    model.belongsTo(models.user, {
+      foreignKey: 'user_id',
+      as: 'user'
+    })
+    model.belongsTo(models.book, {
+      foreignKey: 'book_id',
+      as: 'book'
     })
   }
 
