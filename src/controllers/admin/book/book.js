@@ -89,7 +89,7 @@ const borrowBook = async (req, res) => {
     }
 
     if (findBook.stock_count < 1) {
-      return response('admin-api', req, res, false, 422, 'bookOutOfStock')
+      return response('admin-api', req, res, false, 406, 'bookOutOfStock')
     }
     await bookModel.update({ stock_count: findBook.stock_count - 1 }, { where: { id: req.body.book_id } })
 
