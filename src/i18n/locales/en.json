@@ -25,5 +25,11 @@
   "bookListNotFound": "Book list not found",
   "bookView": "Book details fetched successfully",
   "bookViewFailed": "Failed to fetch book details",
-  "bookIdRequired": "Book ID is required"
+  "bookIdRequired": "Book ID is required",
+  "bookBorrowed": "Book borrowed successfully",
+  "bookBorrowFailed": "Failed to borrow book",
+  "bookReturnSuccess": "Book returned successfully",
+  "bookReturnFailed": "Failed to return book",
+  "bookBorrowList": "Book borrow list fetched successfully",
+  "bookBorrowListNotFound": "Book borrow list not found"
 }
