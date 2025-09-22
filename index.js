@@ -7,6 +7,13 @@ const bodyParser = require('body-parser')
 const fs = require('fs')
 const cors = require('cors')
 const path = require('path')
+const http = require('http')
+const server = http.createServer(app)
+const { Server } = require('socket.io')
+const io = new Server(server)
+// server.js or app.js
+// const io = require('socket.io')(server, { cors: { origin: '*' } })
+app.set('io', io) // make io available in req.app
 
 const cookieParser = require('cookie-parser')
 
@@ -51,7 +58,6 @@ app.get('/', function (req, res) {
 
 // Routes
 requireRoutes(path.join(__dirname, '/src/routes/admin'))
-requireRoutes(path.join(__dirname, '/src/routes/mobile'))
 
 app.get('*', (req, res) => {
   res.send('Not Found')
@@ -63,6 +69,18 @@ function requireRoutes(dir) {
     .filter(file => file !== 'index.js' && file.endsWith('.js'))
     .forEach(file => require(path.join(dir, file))(app, router))
 }
+
+io.on('connection', socket => {
+  console.log('A user connected')
+
+  socket.on('chat message', msg => {
+    io.emit('chat message', msg) // Broadcast message to all connected clients
+  })
+
+  socket.on('disconnect', () => {
+    console.log('User disconnected')
+  })
+})
 
 if (process.env.NODE_ENV !== 'test' && process.env.NODE_ENV !== 'development') {
   app.listen(PORT, '0.0.0.0', function () {

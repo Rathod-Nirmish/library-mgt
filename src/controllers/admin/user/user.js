@@ -49,26 +49,6 @@ const addUser = async (req, res) => {
       return response('admin-api', req, res, false, 422, 'userNotAdded')
     }
 
-    // // Define path for QR code folder
-    // const qrDir = path.join(__dirname, '../../../../public/qrcodes')
-
-    // // Make sure the folder exists
-    // if (!fs.existsSync(qrDir)) {
-    //   fs.mkdirSync(qrDir, { recursive: true })
-    // }
-
-    // // File path for PNG
-    // const filePath = path.join(qrDir, `${qrId}.png`)
-
-    // // Save QR as PNG file
-    // await QRCode.toFile(filePath, qrCode, {
-    //   color: {
-    //     dark: '#000000',
-    //     light: '#FFFFFF'
-    //   },
-    //   width: 300
-    // })
-
     return response('admin-api', req, res, true, 201, 'userAdded')
   } catch (error) {
     console.log('Error adding user:', error)
@@ -342,3 +322,30 @@ module.exports.userController = {
   userApprovalStatus,
   userRequestList
 }
+
+// const express = require('express');
+// const app = express();
+// const http = require('http');
+// const server = http.createServer(app);
+// const { Server } = require('socket.io');
+// const io = new Server(server);
+
+// app.get('/', (req, res) => {
+//   res.sendFile(__dirname + '/index.html'); // Serve your HTML file
+// });
+
+// io.on('connection', (socket) => {
+//   console.log('A user connected');
+
+//   socket.on('chat message', (msg) => {
+//     io.emit('chat message', msg); // Broadcast message to all connected clients
+//   });
+
+//   socket.on('disconnect', () => {
+//     console.log('User disconnected');
+//   });
+// });
+
+// server.listen(3000, () => {
+//   console.log('Listening on port 3000');
+// });

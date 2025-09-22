@@ -38,6 +38,7 @@
     "pg": "^8.14.1",
     "sequelize": "^6.37.4",
     "serve-favicon": "^2.5.0",
+    "socket.io": "^4.8.1",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "validator": "^13.11.0"

@@ -96,6 +96,18 @@ const borrowBook = async (req, res) => {
       return response('admin-api', req, res, false, 422, 'bookNotBorrowed')
     }
 
+    const io = req.app.get('io')
+
+    if (!io) {
+      console.error('Socket.io instance is not available')
+    } else {
+      io.emit('bookBorrowed', {
+        book_id: req.body.book_id,
+        user_id: req.body.user_id,
+        borrow_id: addData.id
+      })
+    }
+
     return response('admin-api', req, res, true, 201, 'bookBorrowed')
   } catch (error) {
     return response('admin-api', req, res, false, 422, 'bookNotBorrowed', error)
@@ -122,9 +134,16 @@ const bookBorrowList = async (req, res) => {
       // [Op.or]: [{ title: { [Op.iLike]: `%${searchBy}%` } }]
     }
 
-    // if (req.query?.author) {
-    //   condition.author = req.query.author
-    // }
+    const userCondition = {}
+    if (req.query?.user_name) {
+      userCondition.name = { [Op.iLike]: `%${req.query.user_name}%` }
+    }
+
+    const bookCondition = {}
+    if (req.query?.book_name) {
+      bookCondition.title = { [Op.iLike]: `%${req.query.book_name}%` }
+    }
+
     // if (req.query?.genre) {
     //   condition.genre = req.query.genre
     // }
@@ -132,8 +151,8 @@ const bookBorrowList = async (req, res) => {
     const result = await bookBorrowModel.findAll({
       where: condition,
       include: [
-        { model: bookModel, as: 'book' },
-        { model: userModel, as: 'user', attributes: { exclude: ['password'] } }
+        { model: bookModel, as: 'book', where: bookCondition },
+        { model: userModel, as: 'user', where: userCondition, attributes: { exclude: ['password'] } }
       ],
       order: [['created_at', 'DESC']]
     })
@@ -170,6 +189,18 @@ const returnBook = async (req, res) => {
 
     // increase the stock count when a book is returned,
     await bookModel.update({ stock_count: bookBorrowed.book.stock_count + 1 }, { where: { id: bookBorrowed.book_id } })
+
+    const io = req.app.get('io')
+
+    if (!io) {
+      console.error('Socket.io instance is not available')
+    } else {
+      io.emit('bookReturned', {
+        book_id: req.body.book_id,
+        user_id: req.body.user_id,
+        borrow_id: bookBorrowed.id
+      })
+    }
 
     return response('admin-api', req, res, true, 200, 'bookReturnedSuccessfully')
   } catch (error) {

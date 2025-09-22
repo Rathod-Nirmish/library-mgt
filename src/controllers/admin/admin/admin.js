@@ -1,6 +1,5 @@
 const { Op } = require('sequelize')
 const { validationResult } = require('express-validator')
-const ExcelJS = require('exceljs')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 
@@ -235,47 +234,6 @@ const viewUser = async (req, res) => {
   }
 }
 
-// Export inquiries
-const exportInquiries = async (req, res) => {
-  try {
-    const inquiries = await adminModel.findAll({
-      order: [['created_at', 'DESC']]
-    })
-    // const inquiries = await user.findAll()
-
-    const workbook = new ExcelJS.Workbook()
-    const worksheet = workbook.addWorksheet('Inquiries')
-
-    // Define header row
-    worksheet.columns = [
-      { header: 'ID', key: 'u_id', width: 36 },
-      { header: 'Full Name', key: 'full_name', width: 30 },
-      { header: 'Email', key: 'email', width: 30 },
-      { header: 'Mobile No', key: 'mobile_no', width: 20 },
-      { header: 'Course', key: 'course', width: 20 },
-      { header: 'Created At', key: 'created_at', width: 25 },
-      { header: 'Updated At', key: 'updated_at', width: 25 }
-    ]
-
-    // Add data rows
-    inquiries.forEach(user => {
-      worksheet.addRow(user.dataValues)
-    })
-
-    // Set response headers for file download
-    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-    res.setHeader('Content-Disposition', 'attachment; filename=inquiries.xlsx')
-
-    // Write workbook to response stream
-    await workbook.xlsx.write(res)
-    res.end() // explicitly end the response
-
-    // return response('admin-api', req, res, true, 200, 'userList')
-  } catch (error) {
-    return response('admin-api', req, res, false, 422, 'userListNotFound', error)
-  }
-}
-
 // Helper Functions
 const checkValidation = (req, res) => {
   const errors = validationResult(req)
@@ -291,6 +249,5 @@ module.exports.adminController = {
   createTokenFromRefreshToken,
   loginUser,
   list,
-  viewUser,
-  exportInquiries
+  viewUser
 }
