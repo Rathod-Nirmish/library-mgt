@@ -18,10 +18,6 @@ const addUser = async (req, res) => {
     // Step 1: Check if user with same mobile or email already exists
     const orConditions = []
 
-    if (req.body?.mobile_no) {
-      orConditions.push({ mobile_no: req.body.mobile_no })
-    }
-
     if (req.body?.email) {
       orConditions.push({ email: req.body.email })
     }
@@ -322,30 +318,3 @@ module.exports.userController = {
   userApprovalStatus,
   userRequestList
 }
-
-// const express = require('express');
-// const app = express();
-// const http = require('http');
-// const server = http.createServer(app);
-// const { Server } = require('socket.io');
-// const io = new Server(server);
-
-// app.get('/', (req, res) => {
-//   res.sendFile(__dirname + '/index.html'); // Serve your HTML file
-// });
-
-// io.on('connection', (socket) => {
-//   console.log('A user connected');
-
-//   socket.on('chat message', (msg) => {
-//     io.emit('chat message', msg); // Broadcast message to all connected clients
-//   });
-
-//   socket.on('disconnect', () => {
-//     console.log('User disconnected');
-//   });
-// });
-
-// server.listen(3000, () => {
-//   console.log('Listening on port 3000');
-// });

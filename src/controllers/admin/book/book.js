@@ -1,5 +1,4 @@
 const { Op } = require('sequelize')
-const { validationResult } = require('express-validator')
 const { response } = require('../../../constant')
 const { pagination } = require('../../../utils')
 const db = require('../../../models')
@@ -8,9 +7,18 @@ const { book: bookModel, book_borrow: bookBorrowModel, user: userModel } = db
 // add book
 const addBook = async (req, res) => {
   try {
-    const validation = await checkValidation(req, res)
-    if (validation) return validation
-    console.log('req.user', req.user)
+    if (!req.body.title) {
+      return response('admin-api', req, res, false, 406, 'titleRequired')
+    }
+    if (!req.body.author) {
+      return response('admin-api', req, res, false, 406, 'authorRequired')
+    }
+    if (!req.body.genre) {
+      return response('admin-api', req, res, false, 406, 'genreRequired')
+    }
+    if (req.body?.stock_count && req.body.stock_count < 0) {
+      return response('admin-api', req, res, false, 406, 'stockCountInvalid')
+    }
 
     if (req.user.role !== 'admin') {
       return response('admin-api', req, res, false, 401, 'accessDenied')
@@ -78,8 +86,12 @@ const bookList = async (req, res) => {
 // borrow book
 const borrowBook = async (req, res) => {
   try {
-    const validation = await checkValidation(req, res)
-    if (validation) return validation
+    if (!req.body.book_id) {
+      return response('admin-api', req, res, false, 406, 'bookIdRequired')
+    }
+    if (!req.body.user_id) {
+      return response('admin-api', req, res, false, 406, 'userIdRequired')
+    }
 
     const findBook = await bookModel.findOne({ where: { id: req.body.book_id } })
     if (!findBook) {
@@ -128,12 +140,6 @@ const bookBorrowList = async (req, res) => {
       to = from + itemsPerPage - 1
     }
 
-    // const searchBy = req.query.search || ''
-
-    const condition = {
-      // [Op.or]: [{ title: { [Op.iLike]: `%${searchBy}%` } }]
-    }
-
     const userCondition = {}
     if (req.query?.user_name) {
       userCondition.name = { [Op.iLike]: `%${req.query.user_name}%` }
@@ -144,12 +150,7 @@ const bookBorrowList = async (req, res) => {
       bookCondition.title = { [Op.iLike]: `%${req.query.book_name}%` }
     }
 
-    // if (req.query?.genre) {
-    //   condition.genre = req.query.genre
-    // }
-
     const result = await bookBorrowModel.findAll({
-      where: condition,
       include: [
         { model: bookModel, as: 'book', where: bookCondition },
         { model: userModel, as: 'user', where: userCondition, attributes: { exclude: ['password'] } }
@@ -177,6 +178,13 @@ const bookBorrowList = async (req, res) => {
 
 const returnBook = async (req, res) => {
   try {
+    if (!req.body.book_id) {
+      return response('admin-api', req, res, false, 406, 'bookIdRequired')
+    }
+    if (!req.body.user_id) {
+      return response('admin-api', req, res, false, 406, 'userIdRequired')
+    }
+
     const bookBorrowed = await bookBorrowModel.findOne({
       where: { book_id: req.body.book_id, user_id: req.user.id, return_at: null },
       include: [{ model: bookModel, as: 'book' }]
@@ -207,14 +215,6 @@ const returnBook = async (req, res) => {
     console.error('Error fetching user:', error)
 
     return response('admin-api', req, res, false, 422, 'failToReturnBook', error)
-  }
-}
-
-const checkValidation = (req, res) => {
-  const errors = validationResult(req)
-
-  if (!errors.isEmpty()) {
-    return response('admin-api', req, res, false, 406, errors.errors[0].msg, errors)
   }
 }
 
