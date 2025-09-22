@@ -34,9 +34,9 @@
   "bookBorrowListNotFound": "Book borrow list not found",
   "bookOutOfStock": "Book is out of stock",
   "bookNotFound": "Book not found",
-  "failToReturnBook": "failToReturnBook",
-  "bookReturnedSuccessfully": "bookReturnedSuccessfully",
-  "stockCountInvalid": "stockCountInvalid",
+  "failToReturnBook": "Failed to return book",
+  "bookReturnedSuccessfully": "Book returned successfully",
+  "stockCountInvalid": "Stock count must be a positive integer",
   "titleRequired": "title is required",
   "authorRequired": "author is required",
   "genreRequired": "genre is required"
