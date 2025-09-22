@@ -83,6 +83,16 @@ const borrowBook = async (req, res) => {
 
     req.body.user_id = req.user.id
 
+    const findBook = await bookModel.findOne({ where: { id: req.body.book_id } })
+    if (!findBook) {
+      return response('admin-api', req, res, false, 404, 'bookNotFound')
+    }
+
+    if (findBook.stock_count < 1) {
+      return response('admin-api', req, res, false, 422, 'bookOutOfStock')
+    }
+    await bookModel.update({ stock_count: findBook.stock_count - 1 }, { where: { id: req.body.book_id } })
+
     const addData = await bookBorrowModel.create(req.body)
     if (!addData) {
       return response('admin-api', req, res, false, 422, 'bookNotBorrowed')
