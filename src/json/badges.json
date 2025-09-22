@@ -1,0 +1,42 @@
+[
+  {
+    "level": "Beginner",
+    "badges": [
+      { "name": "Sprout", "min": 1, "max": 2 },
+      { "name": "Seedling", "min": 3, "max": 5 },
+      { "name": "Tiny Leaf", "min": 6, "max": 10 }
+    ]
+  },
+  {
+    "level": "Growing",
+    "badges": [
+      { "name": "Sapling", "min": 11, "max": 20 },
+      { "name": "Young Grove", "min": 21, "max": 30 },
+      { "name": "Tree Friend", "min": 31, "max": 50 }
+    ]
+  },
+  {
+    "level": "Advanced",
+    "badges": [
+      { "name": "Tree Lover", "min": 51, "max": 75 },
+      { "name": "Green Guardian", "min": 76, "max": 100 },
+      { "name": "Forest Maker", "min": 101, "max": 150 }
+    ]
+  },
+  {
+    "level": "Heroic",
+    "badges": [
+      { "name": "Eco Warrior", "min": 151, "max": 250 },
+      { "name": "Earth Saver", "min": 251, "max": 500 },
+      { "name": "Climate Champion", "min": 501, "max": 1000 }
+    ]
+  },
+  {
+    "level": "Legendary",
+    "badges": [
+      { "name": "Planet Protector", "min": 1001, "max": 2000 },
+      { "name": "Nature Legend", "min": 2001, "max": 5000 },
+      { "name": "Earth Hero", "min": 5001, "max": null }
+    ]
+  }
+]

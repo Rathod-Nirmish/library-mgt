@@ -1,0 +1,96 @@
+[
+  {
+    "soil_type": "Red Soil",
+    "short_description": "Found in low rainfall areas",
+    "long_description": "Red soil is rich in iron but poor in nitrogen, phosphorus, and organic materials.",
+    "image": "https://example.com/images/red_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Neem Tree",
+        "image": "https://example.com/images/neem_tree.jpg",
+        "status": true
+      },
+      {
+        "name": "Tamarind Tree",
+        "image": "https://example.com/images/tamarind_tree.jpg",
+        "status": true
+      }
+    ]
+  },
+  {
+    "soil_type": "Black Soil",
+    "short_description": "Ideal for cotton cultivation",
+    "long_description": "Black soil is rich in calcium, potassium, and magnesium, making it suitable for cotton and oilseed crops.",
+    "image": "https://example.com/images/black_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Cotton Plant",
+        "image": "https://example.com/images/cotton_plant.jpg",
+        "status": true
+      },
+      {
+        "name": "Oilseed Plant",
+        "image": "https://example.com/images/oilseed_plant.jpg",
+        "status": true
+      }
+    ]
+  },
+  {
+    "soil_type": "Clay Soil",
+    "short_description": "Heavy and dense soil",
+    "long_description": "Clay soil retains moisture well but drains poorly, making it suitable for rice cultivation.",
+    "image": "https://example.com/images/clay_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Rice Plant",
+        "image": "https://example.com/images/rice_plant.jpg",
+        "status": true
+      }
+    ]
+  },
+  {
+    "soil_type": "Sandy Soil",
+    "short_description": "Well-drained and low in nutrients",
+    "long_description": "Sandy soil is easy to cultivate but requires frequent irrigation due to its low water retention.",
+    "image": "https://example.com/images/sandy_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Cactus",
+        "image": "https://example.com/images/cactus.jpg",
+        "status": true
+      }
+    ]
+  },
+  {
+    "soil_type": "Loamy Soil",
+    "short_description": "Ideal for most crops",
+    "long_description": "Loamy soil is a balanced mixture of sand, silt, and clay, making it fertile and easy to work with.",
+    "image": "https://example.com/images/loamy_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Fruit Trees",
+        "image": "https://example.com/images/fruit_trees.jpg",
+        "status": true
+      }
+    ]
+  },
+  {
+    "soil_type": "Saline Soil",
+    "short_description": "High salt content, poor for agriculture",
+    "long_description": "Saline soil has high salt content, making it unsuitable for most crops but can support salt-tolerant plants.",
+    "image": "https://example.com/images/saline_soil.jpg",
+    "status": true,
+    "soil_type_tree": [
+      {
+        "name": "Saltbush",
+        "image": "https://example.com/images/saltbush.jpg",
+        "status": true
+      }
+    ]
+  }
+]
